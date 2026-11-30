@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0](https://github.com/payplug/magento-hyva-checkout/releases/tag/v4.2.0) - 2026-11-30
+
+### Main feature
+- Add Payplug module 4.9.0 version support
+- Replace the Oney simulation with the new hosted Oney widget on the checkout payment step (MAG-837)
+
+### Added
+- Add hosted Oney widget to the Oney payment methods, relying on the Payplug module Oney ViewModel, with eligibility errors refreshed on address, shipping method and coupon changes (MAG-837) [#8137a77f](https://github.com/payplug/magento-hyva-checkout/commit/8137a77f898881b14ef87dba40b118681f1d7e01)
+- Add Cartes Bancaires network to Apple Pay when the device supports Apple Pay JS API version 14 (MAG-835) [#b9e38f92](https://github.com/payplug/magento-hyva-checkout/commit/b9e38f9255eafc7eb4db0b277ba1b3edcb55ce33)
+
+### Modified
+- Change Bancontact icon size and alt text to match the new horizontal Bancontact Card logo (MAG-785) [#4c687d99](https://github.com/payplug/magento-hyva-checkout/commit/4c687d99fcf38b9174501669de03e222f8d89cc1)
+
+### Fixed
+- Fix Apple Pay availability and session handling: hide the method on unsupported devices, use the merchant country code, redirect to the cancel page when an Apple Pay request fails, refresh on shipping method, shipping address and coupon changes (MAG-835) [#b9e38f92](https://github.com/payplug/magento-hyva-checkout/commit/b9e38f9255eafc7eb4db0b277ba1b3edcb55ce33)
+- Fix Apple Pay place order flow: start the Apple Pay session from the Hyvä place order button, show an error message when Apple Pay is not available on the device, refresh on billing address changes (MAG-836) [#325029b8](https://github.com/payplug/magento-hyva-checkout/commit/325029b81367466d6c5a296a56b6ea8eded08703)
+- Fix Apple Pay cancel redirects by adding the form key, so the order is canceled, the cart restored and the error message displayed (MAG-830) [#3527448e](https://github.com/payplug/magento-hyva-checkout/commit/3527448e6140400a457b1e3163f355b02d2f45f9)
+- Fix standard payment cancel redirects (Hosted Fields and integrated) on technical errors by adding the form key, and use the redirect URL returned on payment creation error when provided (MAG-838) [#cf8f8e44](https://github.com/payplug/magento-hyva-checkout/commit/cf8f8e44383aab5f9157dd243a7918eacce1fa6e)
+
+### Removed
+- Remove the legacy Oney simulation block and popin from the checkout payment step (MAG-837) [#8137a77f](https://github.com/payplug/magento-hyva-checkout/commit/8137a77f898881b14ef87dba40b118681f1d7e01)
+- Remove the dedicated Apple Pay button and its Tailwind styles from the checkout payment step (MAG-836) [#325029b8](https://github.com/payplug/magento-hyva-checkout/commit/325029b81367466d6c5a296a56b6ea8eded08703)
+
+**[View diff](https://github.com/payplug/magento-hyva-checkout/compare/v4.1.0...v4.2.0)**
+
 ## [4.1.0](https://github.com/payplug/magento-hyva-checkout/releases/tag/v4.1.0) - 2026-09-28
 
 ### Main feature
